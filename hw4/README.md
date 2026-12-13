@@ -2,6 +2,10 @@
 
 Сервис магазина из ДЗ 2 (`hw2/hw/shop_api`) хранит товары и корзины в PostgreSQL через SQLAlchemy 2 (typed ORM, драйвер psycopg 3). HTTP-контракт не изменился. Симуляция проблем изоляции транзакций — в [`isolation_lab/README.md`](isolation_lab/README.md).
 
+Dirty read и non-repeatable read воспроизводятся на H2. Phantom read на REPEATABLE READ
+и его устранение на SERIALIZABLE показаны на Derby. Для сценариев приложены журналы
+трёх запусков и диаграммы; проверки запускаются в Docker на Python 3.13 и 3.14.
+
 ## Что сделано
 
 | Путь | Назначение |

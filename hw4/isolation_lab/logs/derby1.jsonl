@@ -1,0 +1,34 @@
+{"scenario": "07_derby_phantom", "tx": "LAB", "step": "engine", "sql": null, "value": "Apache Derby 10.17.1.0 - (1913217)", "isolation": null, "t_ms": 230.033, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "LAB", "step": "setup", "sql": "CALL SYSCS_UTIL.SYSCS_SET_DATABASE_PROPERTY('derby.locks.waitTimeout', '1')", "value": null, "isolation": null, "t_ms": 258.943, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "LAB", "step": "setup", "sql": "CREATE TABLE item (id INT PRIMARY KEY, category VARCHAR(16) NOT NULL)", "value": null, "isolation": null, "t_ms": 267.113, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "LAB", "step": "setup", "sql": "ALTER TABLE item LOCKSIZE ROW", "value": null, "isolation": null, "t_ms": 270.58, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "LAB", "step": "setup", "sql": "CREATE INDEX category_idx ON item(category)", "value": null, "isolation": null, "t_ms": 273.997, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "LAB", "step": "setup", "sql": "INSERT INTO item VALUES (1, 'book')", "value": null, "isolation": null, "t_ms": 281.072, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "T1", "step": "begin", "sql": null, "value": "REPEATABLE READ", "isolation": "REPEATABLE READ", "t_ms": 283.508, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "T2", "step": "begin", "sql": null, "value": "REPEATABLE READ", "isolation": "REPEATABLE READ", "t_ms": 283.663, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "T1", "step": "read count", "sql": "SELECT COUNT(*) FROM item --DERBY-PROPERTIES index=CATEGORY_IDX\nWHERE category = 'book'", "value": 1, "isolation": "REPEATABLE READ", "t_ms": 301.003, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "T2", "step": "insert", "sql": "INSERT INTO item VALUES (2, 'book')", "value": "1 row(s)", "isolation": "REPEATABLE READ", "t_ms": 302.369, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "T2", "step": "commit", "sql": "COMMIT", "value": null, "isolation": "REPEATABLE READ", "t_ms": 302.541, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "T1", "step": "read count again", "sql": "SELECT COUNT(*) FROM item --DERBY-PROPERTIES index=CATEGORY_IDX\nWHERE category = 'book'", "value": 2, "isolation": "REPEATABLE READ", "t_ms": 302.807, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "T1", "step": "commit", "sql": "COMMIT", "value": null, "isolation": "REPEATABLE READ", "t_ms": 302.92, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "LAB", "step": "verify committed", "sql": "SELECT COUNT(*) FROM item --DERBY-PROPERTIES index=CATEGORY_IDX\nWHERE category = 'book'", "value": 2, "isolation": null, "t_ms": 303.182, "thread": "MainThread"}
+{"scenario": "07_derby_phantom", "tx": "LAB", "step": "outcome", "sql": null, "value": "phantom observed: count 1 -> 2", "isolation": "REPEATABLE READ", "t_ms": 303.249, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "LAB", "step": "engine", "sql": null, "value": "Apache Derby 10.17.1.0 - (1913217)", "isolation": null, "t_ms": 38.81, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "LAB", "step": "setup", "sql": "CALL SYSCS_UTIL.SYSCS_SET_DATABASE_PROPERTY('derby.locks.waitTimeout', '1')", "value": null, "isolation": null, "t_ms": 40.206, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "LAB", "step": "setup", "sql": "CREATE TABLE item (id INT PRIMARY KEY, category VARCHAR(16) NOT NULL)", "value": null, "isolation": null, "t_ms": 42.579, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "LAB", "step": "setup", "sql": "ALTER TABLE item LOCKSIZE ROW", "value": null, "isolation": null, "t_ms": 43.727, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "LAB", "step": "setup", "sql": "CREATE INDEX category_idx ON item(category)", "value": null, "isolation": null, "t_ms": 44.855, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "LAB", "step": "setup", "sql": "INSERT INTO item VALUES (1, 'book')", "value": null, "isolation": null, "t_ms": 46.207, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T1", "step": "begin", "sql": null, "value": "SERIALIZABLE", "isolation": "SERIALIZABLE", "t_ms": 47.084, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T2", "step": "begin", "sql": null, "value": "SERIALIZABLE", "isolation": "SERIALIZABLE", "t_ms": 47.228, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T1", "step": "read count", "sql": "SELECT COUNT(*) FROM item --DERBY-PROPERTIES index=CATEGORY_IDX\nWHERE category = 'book'", "value": 1, "isolation": "SERIALIZABLE", "t_ms": 49.299, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T2", "step": "insert failed", "sql": "INSERT INTO item VALUES (2, 'book')", "value": "java.sql.SQLTransactionRollbackException: java.sql.SQLTransactionRollbackException: A lock could not be obtained within the time requested", "isolation": "SERIALIZABLE", "t_ms": 1057.601, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T2", "step": "insert blocked", "sql": null, "value": "40XL1", "isolation": "SERIALIZABLE", "t_ms": 1058.025, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T2", "step": "rollback", "sql": "ROLLBACK", "value": null, "isolation": "SERIALIZABLE", "t_ms": 1058.399, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T1", "step": "read count again", "sql": "SELECT COUNT(*) FROM item --DERBY-PROPERTIES index=CATEGORY_IDX\nWHERE category = 'book'", "value": 1, "isolation": "SERIALIZABLE", "t_ms": 1059.104, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T1", "step": "commit", "sql": "COMMIT", "value": null, "isolation": "SERIALIZABLE", "t_ms": 1059.324, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T2", "step": "begin", "sql": null, "value": "SERIALIZABLE", "isolation": "SERIALIZABLE", "t_ms": 1059.484, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T2", "step": "retry insert", "sql": "INSERT INTO item VALUES (2, 'book')", "value": "1 row(s)", "isolation": "SERIALIZABLE", "t_ms": 1060.034, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "T2", "step": "commit", "sql": "COMMIT", "value": null, "isolation": "SERIALIZABLE", "t_ms": 1060.214, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "LAB", "step": "verify committed", "sql": "SELECT COUNT(*) FROM item --DERBY-PROPERTIES index=CATEGORY_IDX\nWHERE category = 'book'", "value": 2, "isolation": null, "t_ms": 1060.636, "thread": "MainThread"}
+{"scenario": "08_derby_no_phantom", "tx": "LAB", "step": "outcome", "sql": null, "value": "no phantom: count 1 -> 1", "isolation": "SERIALIZABLE", "t_ms": 1060.777, "thread": "MainThread"}
