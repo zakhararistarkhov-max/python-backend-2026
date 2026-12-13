@@ -12,7 +12,8 @@
 | ДЗ 5: тесты, покрытие и CI | [hw5](https://github.com/zakhararistarkhov-max/python-backend-2026/tree/hw5/hw5) | [№ 5](https://github.com/zakhararistarkhov-max/python-backend-2026/pull/5) |
 
 В README каждого задания есть команды запуска и проверки. ДЗ 3 продолжает ДЗ 2,
-ДЗ 4 — ДЗ 3, ДЗ 5 — ДЗ 4; соответствующие ветки указаны как base в PR.
+ДЗ 4 — ДЗ 3, ДЗ 5 — ДЗ 4. Для ДЗ 5 используется база `codex/hw5-base`
+(ДЗ 4 и исходные материалы лекции 5), чтобы PR показывал только изменения решения.
 Для ручного запуска workflow **HW5 Coverage** на странице Actions нужно выбрать ветку `hw5`.
 
 ## 🚀 Как начать работу
