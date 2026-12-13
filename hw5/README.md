@@ -65,10 +65,9 @@ HTML/XML-отчёты в Actions Artifacts. Тесты PostgreSQL проверя
 транзакции, блокировки, ограничения, конкурентные обновления и HTTP-контракт.
 
 На 13.12.2026 локальная проверка PostgreSQL прошла: 159 тестов, покрытие 100%.
-Новый запуск GitHub Actions пока заблокирован самим GitHub: workflows в форке
-отключены и требуют повторного включения владельцем на странице Actions.
-После включения запустите **HW5 Coverage → Run workflow → Branch: hw5**.
-До успешного запуска требование задания о зелёном пайплайне не подтверждено.
+GitHub Actions включён. Результаты всех четырёх jobs и отчёты покрытия доступны
+на [странице HW5 Coverage](https://github.com/zakhararistarkhov-max/python-backend-2026/actions/workflows/hw5-ci.yml?query=branch%3Ahw5).
+Для ручного запуска выберите **HW5 Coverage → Run workflow → Branch: hw5**.
 
 Для такого же запуска локально укажите обе переменные перед командой pytest
 из раздела выше:
