@@ -1,5 +1,6 @@
 import argparse
 import sys
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -56,12 +57,19 @@ class TimelineVisualizer:
         pad = max((end - start) * 0.06, 0.05)
         left, right = start - pad, end + pad
         slot = (right - left) / max(len(steps), 1)
+        lines = []
+        for number, event in enumerate(steps, start=1):
+            value = "" if event["value"] is None else f"  ->  {event['value']}"
+            sql = " ".join((event["sql"] or "").split())
+            line = f"#{number:<2} {event['t_ms']:>9.3f} ms  {event['tx']}  {event['step']}: {sql}{value}"
+            lines.extend(textwrap.wrap(line, width=125, subsequent_indent="    "))
+        notes_height = max(1.5, len(lines) * 0.16)
         fig, (ax, notes) = plt.subplots(
-            2, 1, figsize=(13, 6.6), gridspec_kw={"height_ratios": [3, 1.3]}
+            2, 1, figsize=(14, 5 + notes_height),
+            gridspec_kw={"height_ratios": [4, notes_height]},
         )
         for tx, y in self.LANES.items():
             ax.axhline(y, color=self.COLORS[tx], alpha=0.35, linewidth=6, zorder=0)
-        lines = []
         for number, event in enumerate(steps, start=1):
             tx = event["tx"]
             y = self.LANES[tx]
@@ -69,7 +77,8 @@ class TimelineVisualizer:
             level = self.LEVELS[(number - 1) % 2] * direction
             label = f"#{number} {event['step']}"
             if event["value"] is not None:
-                label += f"\n= {event['value']}"
+                value = str(event["value"])
+                label += f"\n= {value if len(value) <= 40 else 'see details below'}"
             ax.plot(event["t_ms"], y, "o", color=self.COLORS[tx], markersize=9, zorder=3)
             ax.annotate(
                 label,
@@ -81,8 +90,6 @@ class TimelineVisualizer:
                 arrowprops={"arrowstyle": "-", "color": "#888888", "linewidth": 0.7},
                 bbox={"boxstyle": "round,pad=0.25", "fc": "white", "ec": self.COLORS[tx], "lw": 0.8},
             )
-            value = "" if event["value"] is None else f"  ->  {event['value']}"
-            lines.append(f"#{number:<2} {event['t_ms']:>9.3f} ms  {tx}  {event['step']}: {event['sql'] or ''}{value}")
         ax.set_yticks(list(self.LANES.values()), [f"{tx}\n{self.isolation_of(steps, tx)}" for tx in self.LANES])
         ax.set_ylim(-1.0, 2.0)
         ax.set_xlim(left, right)

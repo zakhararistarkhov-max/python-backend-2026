@@ -33,6 +33,8 @@ jobs:
           for i in 1 2 3; do
             timeout 300 docker run --rm -v "$PWD/out/logs:/lab/logs" isolation-lab:${{ matrix.python-version }} \
               python -m isolation_lab --journal logs/run$i.jsonl
+            timeout 60 docker run --rm -v "$PWD/out/logs:/lab/logs" isolation-lab:${{ matrix.python-version }} \
+              python -m isolation_lab.derby_phantoms --journal logs/derby$i.jsonl
           done
 
       - name: Render timelines
@@ -40,6 +42,9 @@ jobs:
           docker run --rm -v "$PWD/out/logs:/lab/logs" -v "$PWD/out/images:/lab/images" isolation-lab:${{ matrix.python-version }} \
             python -m isolation_lab.visualizer logs/run1.jsonl images
           test "$(ls out/images/*.png | wc -l)" -eq 6
+          docker run --rm -v "$PWD/out/logs:/lab/logs" -v "$PWD/out/images:/lab/images" isolation-lab:${{ matrix.python-version }} \
+            python -m isolation_lab.visualizer logs/derby1.jsonl images
+          test "$(ls out/images/*.png | wc -l)" -eq 8
 
       - name: Run unit tests
         run: docker run --rm isolation-lab:${{ matrix.python-version }} python -m unittest discover -s tests -t . -v

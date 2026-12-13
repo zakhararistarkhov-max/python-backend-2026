@@ -1,3 +1,4 @@
+import os
 import time
 from pathlib import Path
 
@@ -25,7 +26,9 @@ class IsolationLab:
         if not jpype.isJVMStarted():
             if not self.jar.is_file():
                 raise FileNotFoundError(f"H2 jar not found: {self.jar}")
-            jpype.startJVM(classpath=[str(self.jar)], convertStrings=True)
+            jars = [str(self.jar)]
+            jars.extend(os.environ[name] for name in ("DERBY_JAR", "DERBY_SHARED_JAR") if os.environ.get(name))
+            jpype.startJVM(classpath=jars, convertStrings=True)
         self.h2_version = self.loaded_h2_version()
         if not self.h2_version.startswith(H2_VERSION):
             raise RuntimeError(f"expected H2 {H2_VERSION}, loaded {self.h2_version}")
